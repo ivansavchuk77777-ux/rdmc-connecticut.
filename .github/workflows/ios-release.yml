@@ -3,7 +3,7 @@ name: RDMC signed iOS release
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/ios-release.yml', 'style.css', 'chapter-theme.css']
+    paths: ['.github/workflows/ios-release.yml', 'style.css', 'chapter-theme.css', 'ios-store/**']
   workflow_dispatch:
 
 permissions:
@@ -28,6 +28,12 @@ jobs:
           git show FETCH_HEAD:chapter-theme.css > chapter-theme.css
           printf '\n' >> style.css
           cat chapter-theme.css >> style.css
+      - name: Include the website support gear catalog
+        run: |
+          mkdir -p ios-store
+          git show FETCH_HEAD:ios-store/Store.jsx > ios-store/Store.jsx
+          git show FETCH_HEAD:ios-store/support-gear.json > ios-store/support-gear.json
+          git show FETCH_HEAD:ios-store/pinned-store.patch | git apply --unidiff-zero
       - name: Require existing signing credentials
         env:
           IOS_DISTRIBUTION_P12_BASE64: ${{ secrets.IOS_DISTRIBUTION_P12_BASE64 }}

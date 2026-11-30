@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Neck Gaiter",
+    "price": "$13.50",
+    "notes": [
+      "Loyalty Runs Deep · White"
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/203496436b099744aebba__825",
+    "alt": "White RDMC neck gaiter with the devil emblem and Loyalty Runs Deep lettering",
+    "url": "https://rdmcbridgeport.printful.me/product/neck-gaiter",
+    "orderLabel": "Order neck gaiter"
+  },
+  {
+    "name": "Support T-Shirt",
+    "price": "$20",
+    "notes": [
+      "Black · Gildan 64000 · XS–5XL · Front print"
+    ],
+    "image": "https://files.cdn.printful.com/files/391/3916c58998e297c32c5ed25b2f2d1651_preview.png",
+    "alt": "Black RDMC support T-shirt with front design",
+    "url": "https://rdmcbridgeport.printful.me/product/short-sleeve-unisex-t-shirt",
+    "orderLabel": "Choose size & order"
+  },
+  {
+    "name": "Unisex relaxed mid-weight hooded sweatshirt",
+    "price": "$55",
+    "notes": [
+      "Black · Front print · S–3XL",
+      "Stanley/Stella uses EU sizing. Printful recommends US customers order one size up."
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/189123816ad12c0151fba__825",
+    "alt": "Black RDMC relaxed mid-weight hooded sweatshirt",
+    "url": "https://rdmcbridgeport.printful.me/product/unisex-relaxed-mid-weight-hooded-sweatshirt",
+    "orderLabel": "Choose size & order"
+  },
+  {
+    "name": "Cuffed Beanie",
+    "price": "$18.50",
+    "notes": [
+      "Black · Yupoong 1501KC · One size"
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/189130966ad1311299e49__825",
+    "alt": "Black RDMC cuffed beanie with front design",
+    "url": "https://rdmcbridgeport.printful.me/product/cuffed-beanie",
+    "orderLabel": "Order beanie"
+  },
+  {
+    "name": "White Glossy Mug",
+    "price": "$9.50",
+    "notes": [
+      "11 oz · Ceramic · Dishwasher and microwave safe"
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/189140096ad13a71eb350__825",
+    "alt": "White RDMC glossy mug with devil logo",
+    "url": "https://rdmcbridgeport.printful.me/product/white-glossy-mug",
+    "orderLabel": "Order mug"
+  }
+]
