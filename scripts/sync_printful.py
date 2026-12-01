@@ -44,7 +44,7 @@ if not any(str(x.get("id")) == target for x in catalog):
 if not catalog:
     raise RuntimeError("No products returned; preserving existing catalog")
 # Resolve only links advertised by the official storefront.
-shop = "https://rdmcfairfieldcounty.printful.me/"
+shop = "https://rdmcbridgeport.printful.me/"
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -97,6 +97,8 @@ for product in catalog:
                 verified = slug
     except OSError as exc:
         print(f"::warning::Could not verify Printful product page {slug}. {exc}")
+    if not verified:
+        continue
     if prior is not None:
         prior.update(price=min(prices), image=item["thumbnail_url"], name=name)
         if verified:
