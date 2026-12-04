@@ -1,22 +1,91 @@
-diff --git a/src.jsx b/src.jsx
-index 28fee40..27e1a16 100644
---- a/src.jsx
-+++ b/src.jsx
-@@ -0,0 +1 @@
-+import Store from './ios-store/Store';
-@@ -21 +21,0 @@ const publicContacts=[
--const merch=[{"name":"Support T-Shirt","category":"T-Shirts","price":20,"url":"short-sleeve-unisex-t-shirt","image":"https://files.cdn.printful.com/files/391/3916c58998e297c32c5ed25b2f2d1651_preview.png","detail":"Black · Gildan 64000 · XS–5XL · Front print"},{"name":"Hooded Sweatshirt","category":"Sweatshirts","price":55,"url":"unisex-relaxed-mid-weight-hooded-sweatshirt","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189123816ad12c0151fba__825","detail":"Black · S–3XL · EU sizing; US customers should order one size up."},{"name":"Cuffed Beanie","category":"Beanies","price":18.5,"url":"cuffed-beanie","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189130966ad1311299e49__825","detail":"Black · Yupoong 1501KC · One size"},{"name":"White Glossy Mug","category":"Mugs","price":9.5,"url":"white-glossy-mug","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189140096ad13a71eb350__825","detail":"11 oz · Ceramic · Dishwasher and microwave safe"}];
-@@ -29 +29 @@ function App(){const [registering,setRegistering]=useState(false);const clockNow
--{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><div className="card"><ShoppingBag/><h3>Show your support</h3><p>Choose your size and quantity in our secure Printful store. US delivery only. Shipping, tax and available payment methods appear at checkout.</p><a href="https://rdmcfairfieldcounty.printful.me/" target="_blank" rel="noopener noreferrer">Open store &amp; cart <ExternalLink size={16}/></a></div><div className="merchGrid">{merch.map(m=><div className="merchCard" key={m.name}><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" aria-label={'Order '+m.name}><img src={m.image} alt={m.name} style={{width:'100%',height:200,objectFit:'contain'}}/></a><span className="tag">{m.category}</span><h3>{m.name}</h3><b className="merchPrice">${m.price.toFixed(2)}</b><small>{m.detail}</small><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" style={{display:'inline-block',marginTop:12,padding:'10px 14px',borderRadius:8,background:'#ce1727',color:'#fff',fontWeight:700,textDecoration:'none'}}>Choose options &amp; order</a></div>)}</div></>}
-+{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><Store/></>}
+diff --git a/ChatFeed.jsx b/ChatFeed.jsx
+new file mode 100644
+index 0000000..bba3ea4
+--- /dev/null
++++ b/ChatFeed.jsx
+@@ -0,0 +1,55 @@
++import React, {useState} from 'react';
++
++const moderationEmail = 'rdmcfairfieldcounty@gmail.com';
++
++export default function ChatFeed({userId, messages, names}) {
++  const key = 'rdmc.chat.blocks.' + userId;
++  const [blocked, setBlocked] = useState(() => {
++    try {
++      const saved = JSON.parse(localStorage.getItem(key) || '[]');
++      return Array.isArray(saved) ? saved.filter(id => typeof id === 'string') : [];
++    } catch { return []; }
++  });
++  const [report, setReport] = useState(null);
++  const [notice, setNotice] = useState('');
++
++  function updateBlocks(ids) {
++    setBlocked(ids);
++    try {
++      localStorage.setItem(key, JSON.stringify(ids));
++      setNotice('');
++    } catch { setNotice('The change applies for this session. This device could not save it.'); }
++  }
++
++  const visible = messages.filter(message => !blocked.includes(message.author_id));
++  return <>
++    <div className="chatFeed" aria-live="polite">
++      {visible.map(message => {
++        const mine = message.author_id === userId;
++        return <article key={message.id} className={'chatBubble ' + (mine ? 'mine' : '')}>
++          <div><b>{mine ? 'You' : names[message.author_id] || 'Member'}</b>
++            <time dateTime={message.created_at}>{new Date(message.created_at).toLocaleString(undefined, {dateStyle:'short', timeStyle:'short'})}</time></div>
++          <p>{message.body}</p>
++          {!mine && <>
++            <button type="button" onClick={() => setReport(message.id)}>Report message</button>
++            <button type="button" onClick={() => updateBlocks([...blocked, message.author_id])}>Block member</button>
++          </>}
++        </article>;
++      })}
++      {!visible.length && <p className="chatEmpty">{blocked.length ? 'No visible messages.' : 'No messages yet. Start the conversation.'}</p>}
++    </div>
++    {report !== null && <section className="card" aria-label="Report message">
++      <h3>Report message</h3><p>Email the chapter moderator about message {report}. Include what happened. Your email app lets you review and send the report.</p>
++      <a href={'mailto:' + moderationEmail + '?subject=' + encodeURIComponent('RDMC chat report: message ' + report)}>Email moderator</a>
++      <p>You can also email {moderationEmail} with the message number.</p>
++      <button type="button" onClick={() => setReport(null)}>Close</button>
++    </section>}
++    {blocked.length > 0 && <details><summary>Blocked members ({blocked.length})</summary>
++      <p>Their messages are hidden on this device.</p>
++      {blocked.map(id => <button type="button" key={id} onClick={() => updateBlocks(blocked.filter(other => other !== id))}>
++        Unblock {names[id] || 'member'}
++      </button>)}
++    </details>}
++    {notice && <p role="status">{notice}</p>}
++  </>;
++}
+diff --git a/calendar.mjs b/calendar.mjs
+index 495d319..df95838 100644
 --- a/calendar.mjs
 +++ b/calendar.mjs
-@@ -1,5 +1,8 @@
- export const CHAPTER_TIME_ZONE = 'America/New_York';
- export const PUBLIC_EVENTS = [
+@@ -2,0 +3,3 @@ export const PUBLIC_EVENTS = [
 +  {id:'north-shore-thanksgiving',title:'Red Devils North Shore Thanksgiving Dinner',date:'2026-11-28',time:'1–5 PM',image:'north-shore-thanksgiving.jpeg',alt:'North Shore Thanksgiving dinner flyer'},
 +  {id:'charter-oak-steak-lobster',title:'Charter Oak Stamford Steak & Lobster Fest',date:'2026-11-07',time:'7 PM',image:'charter-oak-steak-lobster.jpeg',alt:'Charter Oak Steak and Lobster Fest flyer'},
 +  {id:'cape-ann-anniversary',title:'Red Devils Cape Ann — 17 Years Anniversary Party',date:'2026-11-07',time:'1 PM',image:'cape-ann-17th-anniversary.jpeg',alt:'Cape Ann anniversary party flyer'},
-   {id:'newark-halloween',title:'Red Devils MC Newark',date:'2026-10-24',time:'8 PM',image:'1000016806.PNG',alt:'Red Devils MC Newark Halloween Party, October 24 at 8 PM'},
-   {id:'charter-oak-halloween',title:'Charter Oak Connecticut',date:'2026-10-24',time:'6 PM',image:'IMG_1955.PNG',alt:'Charter Oak Connecticut Halloween Pig Roast, Saturday October 24 at 6 PM'},
-   {id:'tri-city-halloween',title:'RDMC Tri-City',date:'2026-10-31',time:'7 PM',image:'signal-2026-09-23-114809.JPG',alt:'RDMC Tri-City Annual Halloween Party, October 31 at 7 PM'},
+diff --git a/review-workspace.mjs b/review-workspace.mjs
+index 84e550e..ccbde69 100644
+--- a/review-workspace.mjs
++++ b/review-workspace.mjs
+@@ -18 +18 @@ function sampleRecords() {
+-    member_chat: [{id:'sample-message', author_id:reviewer.id, body:'Welcome to the sample chapter.', created_at:created}],
++    member_chat: [{id:'sample-message', author_id:'sample-chat-member', body:'Welcome to the sample chapter.', created_at:created}],
+diff --git a/src.jsx b/src.jsx
+index 28fee40..01698b7 100644
+--- a/src.jsx
++++ b/src.jsx
+@@ -0,0 +1,2 @@
++import ChatFeed from './ChatFeed';
++import Store from './ios-store/Store';
+@@ -21 +22,0 @@ const publicContacts=[
+-const merch=[{"name":"Support T-Shirt","category":"T-Shirts","price":20,"url":"short-sleeve-unisex-t-shirt","image":"https://files.cdn.printful.com/files/391/3916c58998e297c32c5ed25b2f2d1651_preview.png","detail":"Black · Gildan 64000 · XS–5XL · Front print"},{"name":"Hooded Sweatshirt","category":"Sweatshirts","price":55,"url":"unisex-relaxed-mid-weight-hooded-sweatshirt","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189123816ad12c0151fba__825","detail":"Black · S–3XL · EU sizing; US customers should order one size up."},{"name":"Cuffed Beanie","category":"Beanies","price":18.5,"url":"cuffed-beanie","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189130966ad1311299e49__825","detail":"Black · Yupoong 1501KC · One size"},{"name":"White Glossy Mug","category":"Mugs","price":9.5,"url":"white-glossy-mug","image":"https://cdn.printful.me/t/quick-stores/variants/w339/189140096ad13a71eb350__825","detail":"11 oz · Ceramic · Dishwasher and microwave safe"}];
+@@ -29 +30 @@ function App(){const [registering,setRegistering]=useState(false);const clockNow
+-{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><div className="card"><ShoppingBag/><h3>Show your support</h3><p>Choose your size and quantity in our secure Printful store. US delivery only. Shipping, tax and available payment methods appear at checkout.</p><a href="https://rdmcfairfieldcounty.printful.me/" target="_blank" rel="noopener noreferrer">Open store &amp; cart <ExternalLink size={16}/></a></div><div className="merchGrid">{merch.map(m=><div className="merchCard" key={m.name}><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" aria-label={'Order '+m.name}><img src={m.image} alt={m.name} style={{width:'100%',height:200,objectFit:'contain'}}/></a><span className="tag">{m.category}</span><h3>{m.name}</h3><b className="merchPrice">${m.price.toFixed(2)}</b><small>{m.detail}</small><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" style={{display:'inline-block',marginTop:12,padding:'10px 14px',borderRadius:8,background:'#ce1727',color:'#fff',fontWeight:700,textDecoration:'none'}}>Choose options &amp; order</a></div>)}</div></>}
++{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><Store/></>}
+@@ -39 +40 @@ function App(){const [registering,setRegistering]=useState(false);const clockNow
+-function BackgroundCheckView({check,load,start,busy,notice}){useEffect(()=>{load()},[]);const label=check?.status?.replace('_',' ')||'not started';return <><Title t="Background Check" sub="Secure screening through our third-party provider"/><div className="card bgCheckCard"><ShieldCheck/><span className="tag">{label.toUpperCase()}</span><h3>{check?'Your screening status':'Start your screening'}</h3><p>Your personal identity information is entered directly with the screening provider. RDMC does not ask you to type Social Security numbers or other sensitive identity data into this app.</p>{check?.completed_at&&<p><b>Completed:</b> {new Date(check.completed_at).toLocaleString()}</p>}{check?.result_summary&&<p><b>Result:</b> {check.result_summary}</p>}{check?.invitation_url&&['invited','pending'].includes(check.status)&&<a className="zoomJoin" href={check.invitation_url} target="_blank" rel="noopener noreferrer"><ExternalLink size={16}/> Continue secure screening</a>}{(!check||['not_started','error'].includes(check.status))&&<button className="add" disabled={busy} onClick={start}><ShieldCheck size={18}/>{busy?'Starting…':'Start Background Check'}</button>}</div>{notice&&<small className="authMsg">{notice}</small>}</>}function MembersChat({user,profile}){const[messages,setMessages]=useState([]);const[names,setNames]=useState({});const[draft,setDraft]=useState('');const[error,setError]=useState('');const[posting,setPosting]=useState(false);const[allowed,setAllowed]=useState(true);useEffect(()=>{let live=true;const load=async()=>{const{data:access,error:accessError}=await supabase.from('profiles').select('subscription_status,access_scope').eq('id',user.id).single();if(!live)return;if(accessError||!access||!['active','exempt'].includes(access.subscription_status)||access.access_scope!=='ct_member'){setAllowed(false);setMessages([]);return}setAllowed(true);const[{data:rows,error:chatError},{data:people}]=await Promise.all([supabase.from('member_chat').select('id,author_id,body,created_at').order('created_at',{ascending:false}).limit(100),supabase.from('profiles').select('id,full_name')]);if(!live)return;setError(chatError?.message||'');setMessages((rows||[]).reverse());setNames(Object.fromEntries((people||[]).map(p=>[p.id,p.full_name||'Member'])))};load();const channel=supabase.channel('rdmc-member-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'member_chat'},load).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setError('Live connection interrupted. Messages will refresh automatically.')});const timer=setInterval(load,20000);return()=>{live=false;clearInterval(timer);supabase.removeChannel(channel)}},[user.id]);const send=async(e)=>{e.preventDefault();const body=draft.trim();if(!body||posting||!allowed)return;setPosting(true);const{error:sendError}=await supabase.from('member_chat').insert({author_id:user.id,body});setPosting(false);if(sendError){setError(sendError.message);return}setDraft('');setError('');const{data}=await supabase.from('member_chat').select('id,author_id,body,created_at').order('created_at',{ascending:false}).limit(100);if(data)setMessages(data.reverse())};return <><Title t="Members Chat" sub="Fairfield County chapter • Approved members"/>{!allowed?<div className="card"><p>Your member access is currently off. Contact the owner if you think this is a mistake.</p></div>:<><div className="chatFeed" aria-live="polite">{messages.length?messages.map(m=><article className={'chatBubble '+(m.author_id===user.id?'mine':'')} key={m.id}><div><b>{m.author_id===user.id?'You':names[m.author_id]||'Member'}</b><time dateTime={m.created_at}>{new Date(m.created_at).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})}</time></div><p>{m.body}</p></article>):<p className="chatEmpty">No messages yet. Start the conversation.</p>}</div>{error&&<p className="chatError" role="alert">{error}</p>}<form className="chatComposer" onSubmit={send}><label htmlFor="member-chat-message">Message the members</label><textarea id="member-chat-message" maxLength="2000" rows="3" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Write a message to the chapter…"/><button disabled={posting||!draft.trim()} type="submit">{posting?'Sending…':'Send message'}</button></form></>}</>}
++function BackgroundCheckView({check,load,start,busy,notice}){useEffect(()=>{load()},[]);const label=check?.status?.replace('_',' ')||'not started';return <><Title t="Background Check" sub="Secure screening through our third-party provider"/><div className="card bgCheckCard"><ShieldCheck/><span className="tag">{label.toUpperCase()}</span><h3>{check?'Your screening status':'Start your screening'}</h3><p>Your personal identity information is entered directly with the screening provider. RDMC does not ask you to type Social Security numbers or other sensitive identity data into this app.</p>{check?.completed_at&&<p><b>Completed:</b> {new Date(check.completed_at).toLocaleString()}</p>}{check?.result_summary&&<p><b>Result:</b> {check.result_summary}</p>}{check?.invitation_url&&['invited','pending'].includes(check.status)&&<a className="zoomJoin" href={check.invitation_url} target="_blank" rel="noopener noreferrer"><ExternalLink size={16}/> Continue secure screening</a>}{(!check||['not_started','error'].includes(check.status))&&<button className="add" disabled={busy} onClick={start}><ShieldCheck size={18}/>{busy?'Starting…':'Start Background Check'}</button>}</div>{notice&&<small className="authMsg">{notice}</small>}</>}function MembersChat({user,profile}){const[messages,setMessages]=useState([]);const[names,setNames]=useState({});const[draft,setDraft]=useState('');const[error,setError]=useState('');const[posting,setPosting]=useState(false);const[allowed,setAllowed]=useState(true);useEffect(()=>{let live=true;const load=async()=>{const{data:access,error:accessError}=await supabase.from('profiles').select('subscription_status,access_scope').eq('id',user.id).single();if(!live)return;if(accessError||!access||!['active','exempt'].includes(access.subscription_status)||access.access_scope!=='ct_member'){setAllowed(false);setMessages([]);return}setAllowed(true);const[{data:rows,error:chatError},{data:people}]=await Promise.all([supabase.from('member_chat').select('id,author_id,body,created_at').order('created_at',{ascending:false}).limit(100),supabase.from('profiles').select('id,full_name')]);if(!live)return;setError(chatError?.message||'');setMessages((rows||[]).reverse());setNames(Object.fromEntries((people||[]).map(p=>[p.id,p.full_name||'Member'])))};load();const channel=supabase.channel('rdmc-member-chat').on('postgres_changes',{event:'INSERT',schema:'public',table:'member_chat'},load).subscribe(status=>{if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setError('Live connection interrupted. Messages will refresh automatically.')});const timer=setInterval(load,20000);return()=>{live=false;clearInterval(timer);supabase.removeChannel(channel)}},[user.id]);const send=async(e)=>{e.preventDefault();const body=draft.trim();if(!body||posting||!allowed)return;setPosting(true);const{error:sendError}=await supabase.from('member_chat').insert({author_id:user.id,body});setPosting(false);if(sendError){setError(sendError.message);return}setDraft('');setError('');const{data}=await supabase.from('member_chat').select('id,author_id,body,created_at').order('created_at',{ascending:false}).limit(100);if(data)setMessages(data.reverse())};return <><Title t="Members Chat" sub="Fairfield County chapter • Approved members"/>{!allowed?<div className="card"><p>Your member access is currently off. Contact the owner if you think this is a mistake.</p></div>:<><ChatFeed key={user.id} userId={user.id} messages={messages} names={names}/>{error&&<p className="chatError" role="alert">{error}</p>}<form className="chatComposer" onSubmit={send}><label htmlFor="member-chat-message">Message the members</label><textarea id="member-chat-message" maxLength="2000" rows="3" value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Write a message to the chapter…"/><button disabled={posting||!draft.trim()} type="submit">{posting?'Sending…':'Send message'}</button></form></>}</>}
