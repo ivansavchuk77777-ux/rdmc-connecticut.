@@ -1,5 +1,8 @@
 export const CHAPTER_TIME_ZONE = 'America/New_York';
 export const PUBLIC_EVENTS = [
+  {id:'north-shore-thanksgiving',title:'Red Devils North Shore Thanksgiving Dinner',date:'2026-11-28',time:'1–5 PM',image:'north-shore-thanksgiving.jpeg',alt:'North Shore Thanksgiving dinner flyer'},
+  {id:'charter-oak-steak-lobster',title:'Charter Oak Stamford Steak & Lobster Fest',date:'2026-11-07',time:'7 PM',image:'charter-oak-steak-lobster.jpeg',alt:'Charter Oak Steak and Lobster Fest flyer'},
+  {id:'cape-ann-anniversary',title:'Red Devils Cape Ann — 17 Years Anniversary Party',date:'2026-11-07',time:'1 PM',image:'cape-ann-17th-anniversary.jpeg',alt:'Cape Ann anniversary party flyer'},
   {id:'newark-halloween',title:'Red Devils MC Newark',date:'2026-10-24',time:'8 PM',image:'1000016806.PNG',alt:'Red Devils MC Newark Halloween Party, October 24 at 8 PM'},
   {id:'charter-oak-halloween',title:'Charter Oak Connecticut',date:'2026-10-24',time:'6 PM',image:'IMG_1955.PNG',alt:'Charter Oak Connecticut Halloween Pig Roast, Saturday October 24 at 6 PM'},
   {id:'tri-city-halloween',title:'RDMC Tri-City',date:'2026-10-31',time:'7 PM',image:'signal-2026-09-23-114809.JPG',alt:'RDMC Tri-City Annual Halloween Party, October 31 at 7 PM'},

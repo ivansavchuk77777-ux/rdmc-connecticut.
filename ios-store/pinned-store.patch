@@ -9,3 +9,14 @@ index 28fee40..27e1a16 100644
 @@ -29 +29 @@ function App(){const [registering,setRegistering]=useState(false);const clockNow
 -{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><div className="card"><ShoppingBag/><h3>Show your support</h3><p>Choose your size and quantity in our secure Printful store. US delivery only. Shipping, tax and available payment methods appear at checkout.</p><a href="https://rdmcfairfieldcounty.printful.me/" target="_blank" rel="noopener noreferrer">Open store &amp; cart <ExternalLink size={16}/></a></div><div className="merchGrid">{merch.map(m=><div className="merchCard" key={m.name}><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" aria-label={'Order '+m.name}><img src={m.image} alt={m.name} style={{width:'100%',height:200,objectFit:'contain'}}/></a><span className="tag">{m.category}</span><h3>{m.name}</h3><b className="merchPrice">${m.price.toFixed(2)}</b><small>{m.detail}</small><a href={'https://rdmcfairfieldcounty.printful.me/product/'+m.url} target="_blank" rel="noopener noreferrer" style={{display:'inline-block',marginTop:12,padding:'10px 14px',borderRadius:8,background:'#ce1727',color:'#fff',fontWeight:700,textDecoration:'none'}}>Choose options &amp; order</a></div>)}</div></>}
 +{tab==='Store'&&<><Title t="RDMC Fairfield County Support Gear" sub="Order through our Printful store"/><Store/></>}
+--- a/calendar.mjs
++++ b/calendar.mjs
+@@ -1,5 +1,8 @@
+ export const CHAPTER_TIME_ZONE = 'America/New_York';
+ export const PUBLIC_EVENTS = [
++  {id:'north-shore-thanksgiving',title:'Red Devils North Shore Thanksgiving Dinner',date:'2026-11-28',time:'1–5 PM',image:'north-shore-thanksgiving.jpeg',alt:'North Shore Thanksgiving dinner flyer'},
++  {id:'charter-oak-steak-lobster',title:'Charter Oak Stamford Steak & Lobster Fest',date:'2026-11-07',time:'7 PM',image:'charter-oak-steak-lobster.jpeg',alt:'Charter Oak Steak and Lobster Fest flyer'},
++  {id:'cape-ann-anniversary',title:'Red Devils Cape Ann — 17 Years Anniversary Party',date:'2026-11-07',time:'1 PM',image:'cape-ann-17th-anniversary.jpeg',alt:'Cape Ann anniversary party flyer'},
+   {id:'newark-halloween',title:'Red Devils MC Newark',date:'2026-10-24',time:'8 PM',image:'1000016806.PNG',alt:'Red Devils MC Newark Halloween Party, October 24 at 8 PM'},
+   {id:'charter-oak-halloween',title:'Charter Oak Connecticut',date:'2026-10-24',time:'6 PM',image:'IMG_1955.PNG',alt:'Charter Oak Connecticut Halloween Pig Roast, Saturday October 24 at 6 PM'},
+   {id:'tri-city-halloween',title:'RDMC Tri-City',date:'2026-10-31',time:'7 PM',image:'signal-2026-09-23-114809.JPG',alt:'RDMC Tri-City Annual Halloween Party, October 31 at 7 PM'},
