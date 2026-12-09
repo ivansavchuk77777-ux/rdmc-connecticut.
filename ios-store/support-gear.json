@@ -1,5 +1,27 @@
 [
   {
+    "name": "Can Cooler",
+    "price": "From $5.00",
+    "notes": [
+      "Neoprene · Regular or slim 12 oz"
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/208457586b196c01026ea__825",
+    "alt": "RDMC Can Cooler",
+    "url": "https://rdmcbridgeport.printful.me/product/can-cooler",
+    "orderLabel": "Order Can Cooler"
+  },
+  {
+    "name": "Embroidered Tactical Patches",
+    "price": "From $22.99",
+    "notes": [
+      "Hook-and-loop backing · 3.5″ × 2.25″ rectangle"
+    ],
+    "image": "https://cdn.printful.me/t/quick-stores/variants/w339/208455976b196aec0d0b2__825",
+    "alt": "RDMC Embroidered Tactical Patches",
+    "url": "https://rdmcbridgeport.printful.me/product/embroidered-tactical-patches",
+    "orderLabel": "Order Embroidered Tactical Patches"
+  },
+  {
     "name": "Neck Gaiter",
     "price": "$13.50",
     "notes": [
