@@ -17,7 +17,11 @@ function readCatalog(markup) {
     const price = card.querySelector('.price')?.textContent.trim();
     if (!order || !image || !name || !price) continue;
 
-    const url = new URL(order.getAttribute('href'), website);
+    const destination = new URL(order.getAttribute('href'), website);
+    const memberLogin = destination.origin === new URL(website).origin && destination.pathname === '/members/';
+    const bundled = memberLogin && bundledCatalog.find(product => product.name === name);
+    if (memberLogin && !bundled) continue;
+    const url = bundled ? new URL(bundled.url) : destination;
     const imageUrl = new URL(image.getAttribute('src'), website);
     if (url.protocol !== 'https:' || !url.hostname.endsWith('.printful.me') ||
         !url.pathname.startsWith('/product/') || imageUrl.protocol !== 'https:' ||
@@ -31,7 +35,7 @@ function readCatalog(markup) {
       alt: image.getAttribute('alt') || name,
       notes: Array.from(card.querySelectorAll('p.note'), note => note.textContent.trim()),
       url: url.href,
-      orderLabel: order.textContent.trim() || 'Choose options & order',
+      orderLabel: bundled ? bundled.orderLabel : order.textContent.trim() || 'Choose options & order',
     });
   }
   return products;
@@ -61,10 +65,10 @@ export default function Store() {
   return <>
     <div className="card">
       <ShoppingBag aria-hidden="true" />
-      <h3>Show your support</h3>
-      <p>Choose your size and quantity in our secure Printful store. US delivery only.</p>
+      <h3>Members Only</h3>
+      <p>Current merchandise is reserved for RDMC members. US delivery only.</p>
       <a href={storefront} target="_blank" rel="noopener noreferrer">
-        Open store &amp; cart <ExternalLink size={16} aria-hidden="true" />
+        Open member store <ExternalLink size={16} aria-hidden="true" />
       </a>
     </div>
     <div className="merchGrid">
@@ -74,6 +78,7 @@ export default function Store() {
             <img src={product.image} alt={product.alt} loading="lazy"
               style={{ width: '100%', height: 200, objectFit: 'contain' }} />
           </a>
+          <span style={{display:'table',margin:'.45rem 0',padding:'.3rem .65rem',borderRadius:'.25rem',background:'#801523',color:'#fff',fontWeight:700,fontSize:'.88rem'}}>Members Only</span>
           <h3>{product.name}</h3>
           <b className="merchPrice">{product.price}</b>
           {product.notes.map((note, index) => <small key={index}>{note}</small>)}
