@@ -1,5 +1,6 @@
 export const CHAPTER_TIME_ZONE = 'America/New_York';
 export const PUBLIC_EVENTS = [
+  {id:'charter-oak-fight-night',title:'Charter Oak MC Fight Night & Toy Drive',date:'2026-12-11',time:'7 PM',image:'charter-oak-fight-night-dec-2026.jpeg',alt:'Charter Oak MC Fight Night at the Danbury Clubhouse, Friday, December 11 at 7 PM. Bring an unwrapped toy for the toy drive. One free drink. Food while it lasts.'},
   {id:'north-shore-thanksgiving',title:'Red Devils North Shore Thanksgiving Dinner',date:'2026-11-28',time:'1–5 PM',image:'north-shore-thanksgiving.jpeg',alt:'North Shore Thanksgiving dinner flyer'},
   {id:'charter-oak-steak-lobster',title:'Charter Oak Stamford Steak & Lobster Fest',date:'2026-11-07',time:'7 PM',image:'charter-oak-steak-lobster.jpeg',alt:'Charter Oak Steak and Lobster Fest flyer'},
   {id:'cape-ann-anniversary',title:'Red Devils Cape Ann — 17 Years Anniversary Party',date:'2026-11-07',time:'1 PM',image:'cape-ann-17th-anniversary.jpeg',alt:'Cape Ann anniversary party flyer'},
