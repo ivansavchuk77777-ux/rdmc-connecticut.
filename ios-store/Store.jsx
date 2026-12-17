@@ -23,8 +23,8 @@ function readCatalog(markup) {
     if (memberLogin && !bundled) continue;
     const url = bundled ? new URL(bundled.url) : destination;
     const imageUrl = new URL(image.getAttribute('src'), website);
-    if (url.protocol !== 'https:' || !url.hostname.endsWith('.printful.me') ||
-        !url.pathname.startsWith('/product/') || imageUrl.protocol !== 'https:' ||
+    if (url.origin !== new URL(website).origin ||
+        !url.pathname.startsWith('/gear/product/') || imageUrl.protocol !== 'https:' ||
         seen.has(url.href)) continue;
 
     seen.add(url.href);
@@ -54,14 +54,14 @@ export default function Store() {
     }).then(response => {
       if (!active || response.status !== 200 || typeof response.data !== 'string') return;
       const current = readCatalog(response.data);
-      if (current.length) setProducts(current);
+      if (current.length >= bundledCatalog.length) setProducts(current);
     }).catch(() => {
       // The bundled products are available while the chapter website is offline.
     });
     return () => { active = false; };
   }, []);
 
-  const storefront = new URL('/', products[0].url).href;
+  const storefront = new URL('/gear/', website).href;
   return <>
     <div className="card">
       <ShoppingBag aria-hidden="true" />
